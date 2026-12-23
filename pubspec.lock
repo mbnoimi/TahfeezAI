@@ -1118,11 +1118,19 @@ packages:
   record_ios:
     dependency: transitive
     description:
+<<<<<<< HEAD
       name: record_ios
       sha256: "21d189f49a598af4697dac4cc9e48389ac0a1fb3e916622b5504a58d9b96313e"
       url: "https://pub.dev"
     source: hosted
     version: "2.1.1"
+=======
+      name: record_darwin
+      sha256: "0ca6a91c80f0f676d8d5155b7870f7d6605b8be3b5ce3337ee8937ab03cf6393"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.1"
+>>>>>>> b12782a (Add Linux platform)
   record_linux:
     dependency: transitive
     description:
