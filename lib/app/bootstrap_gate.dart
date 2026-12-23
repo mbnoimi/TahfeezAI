@@ -54,7 +54,9 @@ class _TahfeezBootstrapGateState extends State<TahfeezBootstrapGate> {
   static const _minimum = Duration(milliseconds: 900);
 
   late final Future<void> _ready = Future.wait([
-    widget.seeding.then((_) => startupMark('set up'), onError: (_) {}),
+    widget.seeding
+        .timeout(const Duration(seconds: 15), onTimeout: () {})
+        .then((_) => startupMark('set up'), onError: (_) {}),
     ?widget.audioSession?.then(
       (_) {},
       onError: (Object e) {
