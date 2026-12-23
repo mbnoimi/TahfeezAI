@@ -20,6 +20,7 @@ analyzer:
     # are upstream's code, not Tahfeez's, and shouldn't be linted against
     # this project's own rules.
     - third_party/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the

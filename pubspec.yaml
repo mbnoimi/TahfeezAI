@@ -306,15 +306,12 @@ flutter:
     # glyph package this block also used to declare
     # (`assets/quran/manifests/qpc_v2_fonts.json`,
     # `assets/quran/fonts/qpc_v2/`) was removed with that renderer — no
-    # code loads it any more. lib/quran/data/import/
-    # bundled_dataset_seeder.dart refuses to import this dataset when
-    # kReleaseMode is true, so the app itself never displays it in a
-    # release build even if these bytes are physically present. That
-    # refusal does NOT remove the bytes from a naively-built release
-    # package — a true public release must also strip or flavor-gate this
-    # asset line before shipping; do not mark the release checklist's
-    # redistribution items "cleared" without verified upstream permission.
-    - assets/quran/mushaf/kfgqpc_v2.json
+    # The Mushaf structural dataset (kfgqpc_v2.json) is license-gated and
+    # gitignored; it is NOT declared as an asset so builds succeed without
+    # it. The seeder (bundled_dataset_seeder.dart) gracefully skips it
+    # when absent. To use it locally, place the file at
+    # assets/quran/mushaf/kfgqpc_v2.json and re-add the asset line below.
+    # - assets/quran/mushaf/kfgqpc_v2.json
 
     # The verse-by-verse reader is archived (git tag archive/verse-by-verse):
     # neither its code nor its data — the Uthmani Hafs display font and the
